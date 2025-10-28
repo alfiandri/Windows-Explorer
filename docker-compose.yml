@@ -33,6 +33,7 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
+      - ./.env:/app/apps/api/.env
     working_dir: /app/apps/api
     command: ["bun", "run", "src/app.ts"]
 
