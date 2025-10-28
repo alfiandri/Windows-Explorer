@@ -1,0 +1,53 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Folder {
+    id       String   @id @default(uuid())
+    name     String
+    parentId String?  @db.Uuid
+    parent   Folder?  @relation("FolderToChildren", fields: [parentId], references: [id])
+    children Folder[] @relation("FolderToChildren")
+    files    File[]
+
+    // 👇 Reverse relations for closure table
+    ancestors   FolderClosure[] @relation("Descendant")
+    descendants FolderClosure[] @relation("Ancestor")
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([parentId])
+    @@index([name])
+}
+
+model File {
+    id        String   @id @default(uuid())
+    name      String
+    folderId  String   @db.Uuid
+    folder    Folder   @relation(fields: [folderId], references: [id])
+    size      Int?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([folderId])
+    @@index([name])
+}
+
+model FolderClosure {
+    ancestorId   String @db.Uuid
+    descendantId String @db.Uuid
+    depth        Int
+
+    ancestor   Folder @relation("Ancestor", fields: [ancestorId], references: [id])
+    descendant Folder @relation("Descendant", fields: [descendantId], references: [id])
+
+    @@id([ancestorId, descendantId])
+    @@index([descendantId])
+    @@index([depth])
+}

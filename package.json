@@ -1,0 +1,34 @@
+{
+    "name": "windows-explorer",
+    "private": true,
+    "version": "1.0.0",
+    "workspaces": [
+        "apps/api",
+        "apps/web"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "dev:api": "bun run --cwd apps/api src/app.ts",
+        "dev:web": "bun run --cwd apps/web dev",
+        "prisma:generate": "bun run --cwd apps/api bunx prisma generate",
+        "prisma:migrate": "bun run --cwd apps/api bunx prisma migrate dev",
+        "seed": "bun run --cwd apps/api bun run prisma/seed.ts"
+    },
+    "dependencies": {
+        "@prisma/client": "^5.0.0",
+        "@types/node": "^24.9.1",
+        "elysia": "^1.0.0",
+        "vue": "^3.4.0"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^5.0.0",
+        "autoprefixer": "^10.4.0",
+        "postcss": "^8.4.0",
+        "prisma": "^5.0.0",
+        "tailwindcss": "4.1.16",
+        "typescript": "^5.0.0",
+        "vite": "^5.0.0"
+    }
+}
